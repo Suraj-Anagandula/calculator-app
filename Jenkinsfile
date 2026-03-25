@@ -7,12 +7,6 @@ pipeline {
 
     stages {
 
-        stage('Clone Code') {
-            steps {
-                git 'https://github.com/Suraj-Anagandula/your-repo.git'
-            }
-        }
-
         stage('Install Dependencies') {
             steps {
                 sh 'npm install'
@@ -28,8 +22,8 @@ pipeline {
         stage('Push to Docker Hub') {
             steps {
                 sh '''
-                docker tag $IMAGE_NAME your-dockerhub-username/calcapp
-                docker push your-dockerhub-username/calcapp
+                docker tag $IMAGE_NAME surajanagandula/calcapp
+                docker push surajanagandula/calcapp
                 '''
             }
         }
@@ -38,7 +32,7 @@ pipeline {
             steps {
                 sh '''
                 kubectl delete deployment calcapp || true
-                kubectl create deployment calcapp --image=your-dockerhub-username/calcapp
+                kubectl create deployment calcapp --image=surajanagandula/calcapp
                 '''
             }
         }
